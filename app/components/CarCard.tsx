@@ -1,113 +1,217 @@
 'use client';
-import { useState } from 'react';
-import Link from 'next/link';
-import { Car } from '../data/cars';
 
-export default function CarCard({ car, view = 'grid' }: { car: Car; view?: 'grid' | 'list' }) {
-  const [wishlisted, setWishlisted] = useState(false);
-  const [showEnquiry, setShowEnquiry] = useState(false);
+import { useState } from 'react';
+import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
+import { ShieldCheck, ChevronDown, ChevronUp, Gauge, Fuel, Zap, ArrowRight, Wallet, User } from 'lucide-react';
+import { Car } from '../data/cars';
+import Link from 'next/link';
+
+export default function CarCard({ car, view = 'grid' }: { car: Car; view?: 'grid' | 'grid2' | 'grid3' | 'list' }) {
 
   if (view === 'list') {
     return (
-      <div className="glass-card" style={{ padding: '20px 24px', display: 'flex', gap: 24, alignItems: 'center' }}>
-        <div style={{ width: 160, height: 100, background: 'rgba(255,128,0,0.05)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 40, border: '1px solid rgba(255,128,0,0.1)' }}>{car.emoji}</div>
+      <motion.div
+        whileHover={{ x: 8 }}
+        style={{
+          padding: '24px 32px',
+          display: 'flex',
+          gap: 32,
+          alignItems: 'center',
+          borderBottom: '1px solid rgba(255,255,255,0.05)',
+          // background: 'rgba(5,5,5,0.2)',
+          cursor: 'pointer'
+        }}
+      >
+        <div style={{ width: 180, height: 120, borderRadius: 20, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/porsche.png"
+            alt={car.name}
+            style={{ width: '110%', height: 'auto', filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.4))' }}
+          />
+        </div>
         <div style={{ flex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-            {car.certified && <span style={{ fontSize: 9, background: 'rgba(46,204,113,0.1)', border: '1px solid rgba(46,204,113,0.3)', color: '#2ECC71', padding: '2px 7px', letterSpacing: '0.1em', textTransform: 'uppercase' }}>✓ CREW CERTIFIED</span>}
-            <span style={{ fontSize: 11, color: 'var(--text-3)' }}>{car.year} · {car.ownership}</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.4)', fontWeight: 500 }}>{car.year} · {car.ownership} · {car.body}</span>
           </div>
-          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 700, marginBottom: 4 }}>{car.name}</h3>
-          <p style={{ color: 'var(--text-2)', fontSize: 12 }}>{car.km.toLocaleString()} km · {car.fuel} · {car.transmission}</p>
+          <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 800, marginBottom: 12, color: 'white' }}>{car.name}</h3>
+          <div style={{ display: 'flex', gap: 20, color: 'rgba(255,255,255,0.5)', fontSize: 13 }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Gauge size={16} color="var(--orange)" /> {car.km.toLocaleString()} km</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Fuel size={16} color="var(--orange)" /> {car.fuel}</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Zap size={16} color="var(--orange)" /> {car.transmission}</span>
+          </div>
         </div>
         <div style={{ textAlign: 'right' }}>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 700, color: 'var(--orange)' }}>₹{(car.price / 100000).toFixed(1)}L</p>
-          <p style={{ color: 'var(--text-3)', fontSize: 11, marginBottom: 12 }}>EMI ~₹{Math.round(car.price * 0.022 / 1000)}k/mo</p>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <button onClick={() => setShowEnquiry(true)} className="cta-running-border" style={{ fontSize: 10, padding: '9px 16px' }}>Enquire</button>
-            <Link href={`/inventory/${car.id}`} style={{ background: 'transparent', color: 'var(--text)', border: '1px solid rgba(255,255,255,0.12)', padding: '9px 16px', fontFamily: 'var(--font-display)', fontSize: 10, fontWeight: 600, letterSpacing: '0.1em', textDecoration: 'none', display: 'inline-block', transition: 'border-color 0.2s', textTransform: 'uppercase' }}
-              onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--orange)')}
-              onMouseLeave={e => (e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)')}
-            >Details</Link>
-          </div>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 800, color: 'white', marginBottom: 2 }}>₹{(car.price / 100000).toFixed(1)}L</p>
+          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 12, marginBottom: 16, fontWeight: 500 }}>EMI ~₹{Math.round(car.price * 0.022 / 1000)}k/mo</p>
+          <Link href={`/inventory/${car.id}`} style={{
+            background: 'rgba(255,255,255,0.05)',
+            color: 'white',
+            border: '1px solid rgba(255,255,255,0.1)',
+            padding: '12px 24px',
+            borderRadius: 100,
+            fontFamily: 'var(--font-display)',
+            fontSize: 11,
+            fontWeight: 700,
+            letterSpacing: '0.05em',
+            textDecoration: 'none',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            transition: 'all 0.3s'
+          }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--orange)'; e.currentTarget.style.background = 'rgba(255,128,0,0.1)'; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; }}
+          >
+            VIEW DETAILS <ArrowRight size={16} />
+          </Link>
         </div>
-      </div>
+      </motion.div>
     );
   }
 
+  const CAR_GRADIENTS = [
+    ['#4A90E2', '#003366'], // Blue
+    ['#E74C3C', '#78281F'], // Red
+    ['#2ECC71', '#145A32'], // Green
+    ['#F1C40F', '#7D6608'], // Gold
+    ['#9B59B6', '#4A235A'], // Purple
+    ['#34495E', '#17202A'], // Dark Grey
+    ['#FF9B33', '#FF6000'], // Orange
+    ['#1ABC9C', '#0E6251'], // Teal
+    ['#D35400', '#6E2C00'], // Rust
+    ['#BDC3C7', '#424949'], // Silver
+  ];
+  const gradient = CAR_GRADIENTS[parseInt(car.id) % CAR_GRADIENTS.length] || ['#FF9B33', '#FF6000'];
+  const bgStyle = `linear-gradient(135deg, ${gradient[0]} 0%, ${gradient[1]} 100%)`;
+
   return (
-    <>
-      <div className="glass-card" style={{ position: 'relative', overflow: 'hidden' }}>
-        {/* Top orange accent line */}
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, var(--orange), var(--amber), transparent)', opacity: 0.6 }} />
+    <LayoutGroup>
+      <motion.div
+        layout
+        initial="rest"
+        whileHover="hover"
+        animate="rest"
+        style={{
+          width: '100%',
+          borderRadius: 24,
+          overflow: 'hidden',
+          cursor: 'pointer',
+          position: 'relative',
+          display: 'flex',
+          flexDirection: 'column',
+          background: 'transparent'
+        }}
+      >
 
-        {/* Image area */}
-        <div style={{ height: 190, background: 'linear-gradient(135deg, rgba(255,128,0,0.05) 0%, rgba(232,160,32,0.03) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 72, position: 'relative', overflow: 'hidden', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-          <span style={{ filter: 'drop-shadow(0 8px 24px rgba(255,128,0,0.3))', transition: 'transform 0.4s ease' }}
-            onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.1) translateY(-4px)')}
-            onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1) translateY(0)')}
-          >{car.emoji}</span>
-          {/* Wishlist */}
-          <button onClick={() => setWishlisted(!wishlisted)} style={{ position: 'absolute', top: 12, right: 12, background: 'rgba(6,6,6,0.6)', border: `1px solid ${wishlisted ? 'rgba(231,76,60,0.5)' : 'rgba(255,255,255,0.1)'}`, width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', fontSize: 14, color: wishlisted ? '#E74C3C' : 'var(--text-3)', transition: 'all 0.2s', backdropFilter: 'blur(8px)' }}>♥</button>
-          {car.certified && (
-            <div style={{ position: 'absolute', top: 12, left: 12, background: 'rgba(6,6,6,0.7)', backdropFilter: 'blur(8px)', border: '1px solid rgba(46,204,113,0.4)', color: '#2ECC71', fontSize: 9, fontWeight: 600, letterSpacing: '0.12em', padding: '4px 9px', textTransform: 'uppercase' }}>✓ CERTIFIED</div>
-          )}
-          {/* Shimmer overlay on hover */}
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.03) 50%, transparent 60%)', backgroundSize: '400px 100%', backgroundRepeat: 'no-repeat', pointerEvents: 'none' }} />
-        </div>
+        {/* Image Section - WHITE BG, NO BORDER */}
+        <motion.div
+          layout
+          style={{
+            height: 200,
+            width: '100%',
+            background: '#ffffff',
+            position: 'relative',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <motion.img
+            layout
+            src="/porsche.png" // placeholder as used in current CarCard
+            alt={car.name}
+            variants={{
+              rest: { scale: 1, y: 0, filter: 'drop-shadow(0 15px 15px rgba(0,0,0,0.15))' },
+              hover: { scale: 1.15, y: -15, filter: 'drop-shadow(0 30px 30px rgba(0,0,0,0.3))' }
+            }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            style={{
+              width: '90%',
+              height: 'auto',
+              objectFit: 'contain',
+              zIndex: 2
+            }}
+          />
+          {/* Subtle floor shadow / reflection on white bg */}
+          <div style={{ position: 'absolute', bottom: 30, width: '70%', height: 20, background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, transparent 70%)', filter: 'blur(4px)', zIndex: 1 }} />
+        </motion.div>
 
-        {/* Info */}
-        <div style={{ padding: '18px 20px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-            <div>
-              <p style={{ fontSize: 9, color: 'var(--text-3)', letterSpacing: '0.12em', marginBottom: 3, textTransform: 'uppercase' }}>{car.year} · {car.body}</p>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 700, lineHeight: 1.2 }}>{car.name}</h3>
+        {/* Essential Details & Expanded Content (COLORED BG WITH BORDER) */}
+        <motion.div
+          layout
+          style={{
+            background: bgStyle,
+            borderTop: '1px solid rgba(255,255,255,0.4)',
+            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.3)',
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            position: 'relative',
+            zIndex: 2
+          }}
+        >
+          {/* Essential Details (Closed State) */}
+          <motion.div layout style={{ padding: '24px 24px 20px 24px' }}>
+            {/* Spec Badges (Pills) */}
+            <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
+              {[
+                { icon: '•', text: car.body },
+                { icon: '⏱', text: `${(car.km / 1000).toFixed(1)}k km` },
+                { icon: '⚙', text: car.transmission }
+              ].map((badge, i) => (
+                <div key={i} style={{
+                  background: 'rgba(255,255,255,0.9)', color: '#000', padding: '4px 10px',
+                  borderRadius: 100, fontSize: 11, fontWeight: 800,
+                  display: 'flex', gap: 4, alignItems: 'center',
+                  boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+                }}>
+                  <span>{badge.icon}</span> {badge.text}
+                </div>
+              ))}
             </div>
-            <div style={{ textAlign: 'right' }}>
-              <p style={{ fontFamily: 'var(--font-display)', fontSize: 19, fontWeight: 700, color: 'var(--orange)', lineHeight: 1 }}>₹{(car.price / 100000).toFixed(1)}L</p>
-              <p style={{ fontSize: 9, color: 'var(--text-3)', marginTop: 2 }}>~₹{Math.round(car.price * 0.022 / 1000)}k/mo</p>
-            </div>
-          </div>
 
-          {/* Specs pills */}
-          <div style={{ display: 'flex', gap: 6, marginBottom: 14, flexWrap: 'wrap' }}>
-            {[`${(car.km/1000).toFixed(0)}k km`, car.fuel, car.transmission.slice(0,4)].map(s => (
-              <span key={s} style={{ fontSize: 10, color: 'var(--text-2)', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)', padding: '3px 8px', letterSpacing: '0.04em' }}>{s}</span>
-            ))}
-          </div>
+            {/* Title & Subtitle */}
+            <motion.h3 layout style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 800, color: '#000', lineHeight: 1.1, marginBottom: 4 }}>
+              {car.name}
+            </motion.h3>
+            <motion.p layout style={{ fontSize: 16, color: 'rgba(0,0,0,0.6)', fontWeight: 800, textTransform: 'uppercase', marginBottom: 16 }}>
+              {car.year} {car.fuel}
+            </motion.p>
 
-          {/* Actions */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            <button onClick={() => setShowEnquiry(true)} className="cta-running-border" style={{ fontSize: 10, padding: '10px', width: '100%', justifyContent: 'center' }}>Enquire</button>
-            <Link href={`/inventory/${car.id}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', background: 'transparent', color: 'var(--text)', border: '1px solid rgba(255,255,255,0.1)', padding: '10px', fontFamily: 'var(--font-display)', fontSize: 10, fontWeight: 600, letterSpacing: '0.1em', textDecoration: 'none', transition: 'border-color 0.2s, color 0.2s', textTransform: 'uppercase' }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--orange)'; e.currentTarget.style.color = 'var(--orange)'; }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'; e.currentTarget.style.color = 'var(--text)'; }}
-            >Details</Link>
-          </div>
-        </div>
-      </div>
+            {/* Description */}
+            <motion.p layout style={{ fontSize: 13, color: 'rgba(0,0,0,0.8)', lineHeight: 1.5, fontWeight: 600, marginBottom: 0 }}>
+              The {car.year} {car.name} successfully blends luxury heritage with the technology and refinement demanded of a modern vehicle.
+            </motion.p>
+          </motion.div>
 
-      {/* Enquiry modal */}
-      {showEnquiry && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.88)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(8px)' }} onClick={() => setShowEnquiry(false)}>
-          <div className="glass-card" style={{ padding: 36, width: 420, position: 'relative' }} onClick={e => e.stopPropagation()}>
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, var(--orange), var(--amber))' }} />
-            <button onClick={() => setShowEnquiry(false)} style={{ position: 'absolute', top: 16, right: 16, background: 'none', border: 'none', color: 'var(--text-2)', fontSize: 18, cursor: 'pointer' }}>✕</button>
-            <p style={{ fontSize: 9, color: 'var(--orange)', letterSpacing: '0.2em', fontFamily: 'var(--font-display)', marginBottom: 6, textTransform: 'uppercase' }}>Enquire</p>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, marginBottom: 24 }}>{car.name}</h3>
-            {['Full Name', 'Phone Number', 'Message'].map(f => (
-              <div key={f} style={{ marginBottom: 14 }}>
-                <label style={{ fontSize: 10, color: 'var(--text-2)', letterSpacing: '0.1em', display: 'block', marginBottom: 6, textTransform: 'uppercase' }}>{f}</label>
-                {f === 'Message' ? (
-                  <textarea style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: 'var(--text)', padding: '10px 14px', width: '100%', resize: 'none', height: 80, fontFamily: 'var(--font-body)', fontSize: 13, outline: 'none' }} placeholder={`Enter ${f.toLowerCase()}`} />
-                ) : (
-                  <input style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', color: 'var(--text)', padding: '10px 14px', width: '100%', fontFamily: 'var(--font-body)', fontSize: 13, outline: 'none' }} placeholder={`Enter ${f.toLowerCase()}`} />
-                )}
-              </div>
-            ))}
-            <button onClick={() => setShowEnquiry(false)} className="cta-running-border" style={{ width: '100%', justifyContent: 'center', marginTop: 8, padding: '13px' }}>Submit Enquiry</button>
+          {/* Action Button */}
+          <div style={{ padding: '0 24px 24px 24px', marginTop: 'auto' }}>
+            <Link href={`/inventory/${car.id}`} style={{
+              background: '#111',
+              color: 'white',
+              padding: '16px',
+              borderRadius: 100,
+              textDecoration: 'none',
+              fontWeight: 800,
+              fontSize: 14,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 8,
+              transition: 'all 0.3s',
+              boxShadow: '0 10px 20px rgba(0,0,0,0.2)'
+            }}
+              onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.02)'; e.currentTarget.style.background = '#000'; }}
+              onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.background = '#111'; }}
+            >
+              EXPLORE DETAILS <ArrowRight size={18} />
+            </Link>
           </div>
-        </div>
-      )}
-    </>
+        </motion.div>
+      </motion.div>
+    </LayoutGroup>
   );
 }
