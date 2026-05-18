@@ -10,13 +10,14 @@ export interface Car {
   body: 'SUV' | 'Sedan' | 'Hatchback' | 'Coupe' | 'Luxury';
   ownership: '1st Owner' | '2nd Owner' | '3rd Owner';
   certified: boolean;
-  image: string;
-  color: string;
+  image?: string;
+  color?: string;
   badge?: string;
   badgeColor?: string;
   rating: number;
   condition: 'Excellent' | 'Good' | 'Fair';
   location: string;
+  emoji?: string;
 }
 
 export const CARS: Car[] = [

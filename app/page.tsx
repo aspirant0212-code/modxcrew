@@ -320,10 +320,11 @@ function HeroSection() {
 
 /* ── About Us Section ────────────────────────────────────────── */
 function AboutSection() {
-  const containerRef = useRef(null);
-  const textRef = useRef(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
+    if (!textRef.current) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const words = textRef.current.querySelectorAll('.about-word');

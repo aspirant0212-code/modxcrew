@@ -82,7 +82,7 @@ export default function ProTextType(props: ProTextTypeProps) {
   const firstColor = textColors && textColors[0] || "#000000";
   const resolvedCursorColor = cursorColorMode === "custom" && cursorCustomColor ? cursorCustomColor : firstColor;
   const containerRef = React.useRef<HTMLElement>(null);
-  const As = asTag;
+  const As = asTag as any;
 
   const getRandomSpeed = React.useCallback(() => {
     if (!variableSpeed) return typingSpeed;
